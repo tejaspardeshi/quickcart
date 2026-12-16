@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+{% load static %}	
+
+{% block content %}
+<!-- Main Section Start -->
+<div class="main-section">
+<!-- Home Pages Elements Strat -->
+<!-- Main Search Start -->
+<div class="page-section nopadding cs-nomargin" style="padding-top: 200px; padding-bottom: 150px; margin-bottom: 0px; background: url({% static 'extra-images/BackGi.jpg' %}) no-repeat center / cover;">
+<div class="container">
+<div class="row">
+<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+<div class="element-title">
+<h1 style="font-size: 40px; color: #505050; text-transform: uppercase; line-height: 50px; margin-bottom: 25px; text-align:center;">
+Fresh Groceries, Delivered in Minutes<br>QuickCart Speed Meets Freshness.</h1>
+<p style="font-size: 18px; letter-spacing: 1px; color: #505050; text-align:center;">
+Fresh groceries and everyday essentials delivered to your doorstep in minutes from trusted local stores.</p>
+</div>
+</div>
+<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+<div class="main-search fancy bg-holder">
+<form action="{% url 'search' %}" method="GET">
+<div class="row">
+<div class="col-lg-4 col-md-4 col-sm-3 col-xs-12">
+	<div class="field-holder">
+		<input type="text" name="keyword" placeholder="Shop name or product name">
+	</div>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-5 col-xs-12">
+	<div class="field-holder">
+		<ul>
+			<li class="select-location">
+				<div class="foodbakery-locations-fields-group foodbakery-focus-out">
+					<span class="foodbakery-search-location-icon"><i class="icon-location"></i></span>
+
+					<input type="text" name="address" class="location-field-text filter"
+					id="id_address" required placeholder="All Locations">
+					<input type="hidden" name="lat"  value="" id="id_latitude">
+					<input type="hidden" name="lng"  value="" id="id_longitude">
+				</div>
+
+			</li>
+		</ul>
+	</div>
+</div>
+<div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+	<select name="radius" id="radius" style="height: 50px;" required>
+		<option value="" selected>Choose Radius</option>
+		<option value="5">5 Km</option>
+		<option value="10">10 Km</option>
+		<option value="15">15 Km</option>
+		<option value="25">25 Km</option>
+		<option value="50">50 Km</option>
+		<option value="75">75 Km</option>
+		<option value="100">100 Km</option>
+		
+	</select>
+</div>
+<div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+	<div class="field-holder">
+		<input type="submit" value="Search">
+	</div>
+</div>
+</div>
+</form>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Main Search End -->
+
+<!-- Top Restarurants Section Start -->
+<div class="page-section nopadding cs-nomargin" style="margin-top: 0px;padding-top: 60px;padding-bottom: 0px;margin-bottom: 0px;background: #ffffff;">
+<div class="container">
+<div class="row">
+<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" >
+<div class="element-title align-left">
+<h2>Latest Products</h2>
+<p>Explore our latest products</p>
+</div>
+</div>
+<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-right: 0 !important; padding-left: 0 !important;">
+<div class="company-logo">
+<ul>
+{% for shop in shops %}
+<li class="has-border">
+<figure>
+	{% if shop.user_profile.profile_picture %}
+	<a href="{% url 'shop_detail' shop.shop_slug %}"><img src="{{ shop.user_profile.profile_picture.url }}" class="attachment-full size-full wp-post-image" alt=""></a>
+	{% else %}
+	<a href="{% url 'shop_detail' shop.shop_slug %}"><img src="{% static 'extra-images/Default_shop_image.png' %}" class="attachment-full size-full wp-post-image" alt=""></a>
+
+	{% endif%}
+</figure>
+</li>
+{% endfor %}
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Restarurants Section End -->
+<!-- Choose From Most Popular Listin Start -->
+
+
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Restarurants Section End -->
+<!-- Choose From Most Popular Listin Start -->
+<div class="page-section nopadding cs-nomargin" style="margin-top: 0px;padding-top: 60px;padding-bottom: 50px;margin-bottom: 0px;background: #ffffff;">
+<div class="container">
+<div class="row">
+<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+<div class="element-title align-center">
+<h2>Choose From Most Popular Listings</h2>
+<p>We deliver fresh groceries from nearby stores with speed, convenience, and reliability—making every shopping experience seamless, secure, and hassle-free.</p>
+</div>
+</div>
+<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+<div class="listing fancy">
+<ul class="row">
+	{% for shop in shops %}
+<li class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+<div class="list-post featured">
+	<div class="img-holder">
+		<figure>
+			<a href="{% url 'shop_detail' shop.shop_slug %}">
+				{% if shop.user_profile.profile_picture %}
+				<img src="{{ shop.user_profile.profile_picture.url }}" class="img-thumb wp-post-image" alt="">
+			    {% else %}
+				<img src="{% static 'extra-images/Default_shop_image.png' %}" class="img-thumb wp-post-image" alt="">
+				{% endif %}
+			</a>
+		</figure>
+		{% if shop.is_open %}
+		<span class="restaurant-status open">
+			<em class="bookmarkRibbon"></em>Open
+		</span>
+		{% else %}
+		<span class="restaurant-status close">
+			<em class="bookmarkRibbon"></em>Close
+		</span>
+		{% endif %}
+	</div>
+	<div class="text-holder">
+
+		<div class="post-title">
+			<h5>
+				<a href="{% url 'shop_detail' shop.shop_slug %}">{{ shop }}</a>
+				
+			</h5>
+		</div>
+		{% if shop.user_profile.city and shop.user_profile.state and shop.user_profile.pin_code %}
+		<span>{{ shop.user_profile.city }}, {{ shop.user_profile.state }},
+			{{ shop.user_profile.pin_code }}</span>
+		</span>
+		
+		{% endif %}
+
+		{% if shop.kms %}
+		    <br>
+			<span>
+				<small>
+					<b>{{shop.kms}} km </b>away
+				</small>
+			</span>
+
+		{% endif %}
+	</div>
+<div class="list-option">
+<a href="javascript:void(0);" class="shortlist-btn" data-toggle="modal" data-target="#sign-in">
+<i class="icon-heart-o"></i>
+</a>
+</div>
+	
+</div>
+</li>
+
+
+{% endfor %}
+
+
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Choose From Most Popular Listing End -->
+
+<!-- Home Pages Elements End  -->
+</div>
+<!-- Main Section End -->
+{% endblock %}
