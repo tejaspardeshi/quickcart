@@ -967,9 +967,9 @@ def get_user_orders(user_id: int) -> list:
 This project is provided as-is for educational and commercial use. 
 
 **© 2026 QuickCart. All rights reserved.**
-**Developed by: Pranay Khairnar**
+**Developed by: Tejas Pardeshi**
 
-For commercial licensing inquiries, please contact: khairarpranay@gmail.com
+For commercial licensing inquiries, please contact: tejasmp1137@gmail.com
 
 ## Support & Contact
 
@@ -982,7 +982,7 @@ For commercial licensing inquiries, please contact: khairarpranay@gmail.com
 
 ### Contact Information
 
-- **Developer**: Pranay Khairnar
+- **Developer**: Tejas Pardeshi
 
 
 ### Reporting Issues
